@@ -437,15 +437,13 @@ export function StorefrontClient({
       <footer className="bg-[#2B140E] text-[#FAF7F2]">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-8 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-[#FAF7F2] px-3 py-1.5 shadow-xs">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/logo.webp"
-                alt="Favycook's"
-                loading="lazy"
-                className="h-9 w-auto object-contain"
-              />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo.webp"
+              alt="Favycook's"
+              loading="lazy"
+              className="h-10 w-auto object-contain brightness-0 invert sepia-[.15] saturate-50 opacity-95"
+            />
             <p className="text-xs text-[#FAF7F2]/80">
               Freshly cooked meals, delivered straight to your door.
             </p>
