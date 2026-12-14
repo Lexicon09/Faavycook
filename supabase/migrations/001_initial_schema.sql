@@ -6,6 +6,7 @@ create table if not exists public.menu_items (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   description text,
+  category text not null default 'Meals',
   price integer not null check (price >= 0),
   addons jsonb not null default '[]'::jsonb,
   image_url text,

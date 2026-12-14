@@ -9,8 +9,6 @@ import {
   Loader2,
   MessageCircle,
   RefreshCw,
-  Truck,
-  UtensilsCrossed,
 } from "lucide-react";
 import { CART_STORAGE_KEY } from "@/lib/cart";
 import { formatNairaFromKobo } from "@/lib/format";
@@ -150,27 +148,21 @@ export function OrderConfirmedClient({
 
   return (
     <div className="min-h-dvh bg-[#FFFFFF] text-[#2B140E]">
-      {/* Header */}
-      <header className="border-b border-[#2B140E]/10 bg-[#FFFFFF]">
-        <div className="mx-auto flex max-w-md items-center justify-between px-4 py-3.5">
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#2B140E] text-[#FAF7F2]">
-              <UtensilsCrossed className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-lg font-extrabold leading-none tracking-tight">
-                Favycook&apos;s
-              </p>
-              <p className="mt-1 flex items-center gap-1 text-xs font-medium text-[#2B140E]/70">
-                <Truck className="h-3.5 w-3.5 text-[#C85A17]" />
-                Delivery Only
-              </p>
-            </div>
+      {/* Sticky Brand Header */}
+      <header className="sticky top-0 z-30 h-16 border-b border-[#2B140E]/10 bg-[#FFFFFF]/95 backdrop-blur">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="flex items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/logo.png"
+              alt="Favycook's"
+              className="h-10 w-auto object-contain sm:h-11"
+            />
           </Link>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-md px-4 py-6">
+      <main className="mx-auto w-full max-w-lg px-4 py-8">
         {loading && !order ? (
           <div className="rounded-2xl border border-[#2B140E]/10 bg-[#FAF7F2] p-8 text-center">
             <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#C85A17]" />
@@ -190,7 +182,7 @@ export function OrderConfirmedClient({
             </p>
             <Link
               href="/"
-              className="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-[#2B140E] px-4 py-3 text-sm font-bold text-[#FFFFFF]"
+              className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#C85A17] px-5 py-3 text-sm font-bold text-[#FFFFFF] shadow-xs transition hover:bg-[#b24e12]"
             >
               Back to Menu
             </Link>
@@ -288,7 +280,7 @@ export function OrderConfirmedClient({
             </div>
 
             <p className="text-center text-xs font-medium text-[#2B140E]/65">
-              All sales are final—orders cannot be cancelled once paid.
+              No cancellations once paid — all sales are final.
             </p>
 
             <div className="space-y-2.5">
@@ -297,7 +289,7 @@ export function OrderConfirmedClient({
                   href={helpLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#15803D] px-4 py-3.5 text-sm font-bold text-[#FFFFFF]"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#15803D] px-5 py-3.5 text-sm font-bold text-[#FFFFFF] shadow-xs transition hover:bg-[#126b33]"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Need help? Message Favycook&apos;s on WhatsApp</span>
@@ -305,7 +297,7 @@ export function OrderConfirmedClient({
               )}
               <Link
                 href="/"
-                className="flex w-full items-center justify-center rounded-xl border border-[#2B140E]/15 bg-[#FAF7F2] px-4 py-3 text-sm font-bold text-[#2B140E]"
+                className="flex w-full items-center justify-center rounded-full bg-[#C85A17] px-5 py-3.5 text-sm font-bold text-[#FFFFFF] shadow-xs transition hover:bg-[#b24e12]"
               >
                 Back to Menu
               </Link>
@@ -367,7 +359,7 @@ export function OrderConfirmedClient({
                 <button
                   type="button"
                   onClick={handleManualRetry}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-4 py-3 text-sm font-bold text-[#FFFFFF]"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#C85A17] px-5 py-3 text-sm font-bold text-[#FFFFFF] shadow-xs transition hover:bg-[#b24e12]"
                 >
                   <RefreshCw className="h-4 w-4" />
                   <span>Check Again</span>
@@ -378,7 +370,7 @@ export function OrderConfirmedClient({
                   href={helpLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#15803D] px-4 py-3 text-sm font-bold text-[#FFFFFF]"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#15803D] px-5 py-3 text-sm font-bold text-[#FFFFFF] shadow-xs transition hover:bg-[#126b33]"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Need help? Message Favycook&apos;s on WhatsApp</span>
@@ -386,7 +378,7 @@ export function OrderConfirmedClient({
               )}
               <Link
                 href="/"
-                className="flex w-full items-center justify-center rounded-xl border border-[#2B140E]/15 bg-[#FFFFFF] px-4 py-3 text-sm font-bold text-[#2B140E]"
+                className="flex w-full items-center justify-center rounded-full border border-[#2B140E]/15 bg-[#FFFFFF] px-5 py-3 text-sm font-bold text-[#2B140E] transition hover:bg-[#FAF7F2]"
               >
                 Back to Menu
               </Link>

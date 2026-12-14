@@ -180,12 +180,11 @@ export function CartDrawer({
   return (
     <dialog
       ref={dialogRef}
-      // eslint-disable-next-line react/no-unknown-property
       closedby="any"
       aria-labelledby={titleId}
-      className="fixed inset-x-0 bottom-0 top-auto m-0 mx-auto max-h-[90dvh] w-full max-w-md rounded-t-3xl bg-[#FFFFFF] p-0 text-[#2B140E] shadow-2xl"
+      className="fixed inset-x-0 bottom-0 top-auto m-0 mx-auto max-h-[92dvh] w-full max-w-md rounded-t-3xl bg-[#FFFFFF] p-0 text-[#2B140E] shadow-2xl sm:inset-y-0 sm:left-auto sm:right-0 sm:mx-0 sm:h-dvh sm:max-h-dvh sm:rounded-none sm:rounded-l-3xl"
     >
-      <div className="flex max-h-[90dvh] flex-col">
+      <div className="flex max-h-[92dvh] flex-col sm:h-full sm:max-h-dvh">
         {/* Drawer Header */}
         <div className="flex items-center justify-between border-b border-[#2B140E]/10 px-5 py-4">
           <div className="flex items-center gap-2">
@@ -402,7 +401,7 @@ export function CartDrawer({
                   <button
                     type="button"
                     disabled
-                    className="w-full cursor-not-allowed rounded-xl bg-[#2B140E]/15 py-3.5 text-sm font-bold text-[#2B140E]/60"
+                    className="w-full cursor-not-allowed rounded-full bg-[#2B140E]/15 py-3.5 text-sm font-bold text-[#2B140E]/60"
                   >
                     Store Closed
                   </button>
@@ -410,7 +409,7 @@ export function CartDrawer({
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#C85A17] py-3.5 text-sm font-extrabold text-[#FFFFFF] shadow-sm transition-transform active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-[#C85A17] py-3.5 text-sm font-extrabold text-[#FFFFFF] shadow-sm transition hover:bg-[#b24e12] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     {isSubmitting ? (
                       <>

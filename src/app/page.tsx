@@ -1,27 +1,21 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { AlertCircle, Truck, UtensilsCrossed } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import { StorefrontClient } from "@/components/StorefrontClient";
 import { getPublicSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
 import type { MenuItem, StoreSettings } from "@/lib/types";
 
 function StaticShellHeader() {
   return (
-    <header className="sticky top-0 z-20 border-b border-[#2B140E]/10 bg-[#FFFFFF]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-md items-center justify-between px-4 py-3.5">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#2B140E] text-[#FAF7F2]">
-            <UtensilsCrossed className="h-5 w-5" />
-          </div>
-          <div>
-            <h1 className="text-lg font-extrabold leading-none tracking-tight">
-              Favycook&apos;s
-            </h1>
-            <p className="mt-1 flex items-center gap-1 text-xs font-medium text-[#2B140E]/70">
-              <Truck className="h-3.5 w-3.5 text-[#C85A17]" />
-              Delivery Only
-            </p>
-          </div>
+    <header className="sticky top-0 z-30 h-16 border-b border-[#2B140E]/10 bg-[#FFFFFF]/95 backdrop-blur">
+      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/logo.png"
+            alt="Favycook's"
+            className="h-10 w-auto object-contain"
+          />
         </div>
       </div>
     </header>
@@ -35,8 +29,8 @@ async function LiveStorefront() {
     return (
       <div className="min-h-dvh bg-[#FFFFFF] text-[#2B140E]">
         <StaticShellHeader />
-        <main className="mx-auto w-full max-w-md px-4 py-8">
-          <div className="rounded-2xl border border-[#2B140E]/10 bg-[#FAF7F2] p-6 shadow-sm">
+        <main className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-md rounded-2xl border border-[#2B140E]/10 bg-[#FAF7F2] p-6 shadow-sm">
             <div className="mb-3 flex items-center gap-2 text-[#C85A17]">
               <AlertCircle className="h-5 w-5 shrink-0" />
               <h2 className="text-lg font-bold">Connect Supabase to Preview</h2>
@@ -75,8 +69,8 @@ async function LiveStorefront() {
     return (
       <div className="min-h-dvh bg-[#FFFFFF] text-[#2B140E]">
         <StaticShellHeader />
-        <main className="mx-auto w-full max-w-md px-4 py-6">
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+        <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-md rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
             <p className="font-semibold">Could not load menu from Supabase</p>
             <p className="mt-1 text-xs text-red-800">{error.message}</p>
           </div>
@@ -99,10 +93,14 @@ export default function HomePage() {
       fallback={
         <div className="min-h-dvh bg-[#FFFFFF] text-[#2B140E]">
           <StaticShellHeader />
-          <main className="mx-auto w-full max-w-md space-y-3 px-4 py-5">
-            <div className="h-12 animate-pulse rounded-xl bg-[#FAF7F2]" />
-            <div className="h-36 animate-pulse rounded-2xl bg-[#FAF7F2]" />
-            <div className="h-36 animate-pulse rounded-2xl bg-[#FAF7F2]" />
+          <main className="mx-auto w-full max-w-7xl space-y-5 px-4 py-6 sm:px-6 lg:px-8">
+            <div className="h-10 animate-pulse rounded-full bg-[#FAF7F2]" />
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="h-72 animate-pulse rounded-2xl bg-[#FAF7F2]" />
+              <div className="h-72 animate-pulse rounded-2xl bg-[#FAF7F2]" />
+              <div className="h-72 animate-pulse rounded-2xl bg-[#FAF7F2]" />
+              <div className="h-72 animate-pulse rounded-2xl bg-[#FAF7F2]" />
+            </div>
           </main>
         </div>
       }

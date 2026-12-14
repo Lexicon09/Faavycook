@@ -9,6 +9,7 @@ export interface MenuItem {
   id: string;
   name: string;
   description: string | null;
+  category?: string | null;
   /** Base price in kobo as a whole integer */
   price: number;
   addons: MenuAddon[];

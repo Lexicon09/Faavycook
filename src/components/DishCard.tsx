@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Plus, Minus, ShoppingBag } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Minus, Plus, UtensilsCrossed } from "lucide-react";
 import { formatNairaFromKobo } from "@/lib/format";
 import type { MenuAddon, MenuItem } from "@/lib/types";
 
@@ -10,8 +10,12 @@ interface DishCardProps {
   storeOpen: boolean;
   quantityInCart: number;
   isLcpCandidate?: boolean;
-  onAddToCart: (item: MenuItem, selectedAddons: MenuAddon[]) => void;
-  onDecrementSimple?: (menuItemId: string) => void;
+  onAddToCart: (
+    item: MenuItem,
+    selectedAddons: MenuAddon[],
+    quantity: number
+  ) => void;
+  onOpenAddons: (item: MenuItem, initialQuantity: number) => void;
 }
 
 export function DishCard({
@@ -20,143 +24,124 @@ export function DishCard({
   quantityInCart,
   isLcpCandidate = false,
   onAddToCart,
-  onDecrementSimple,
+  onOpenAddons,
 }: DishCardProps) {
-  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [qty, setQty] = useState(1);
   const [imgFailed, setImgFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0) {
+      const frame = window.requestAnimationFrame(() => setImgFailed(true));
+      return () => window.cancelAnimationFrame(frame);
+    }
+  }, [item.image_url]);
 
   const canOrder = item.is_available && storeOpen;
   const addons = Array.isArray(item.addons) ? item.addons : [];
   const hasAddons = addons.length > 0;
-
-  const selectedAddons = addons.filter((a) => selectedIds.includes(a.id));
-  const unitTotal =
-    item.price + selectedAddons.reduce((sum, a) => sum + a.price, 0);
-
-  function toggleAddon(addonId: string) {
-    if (!canOrder) return;
-    setSelectedIds((prev) =>
-      prev.includes(addonId)
-        ? prev.filter((id) => id !== addonId)
-        : [...prev, addonId]
-    );
-  }
-
-  function handleAdd() {
-    if (!canOrder) return;
-    onAddToCart(item, selectedAddons);
-    if (selectedIds.length > 0) {
-      setSelectedIds([]);
-    }
-  }
-
   const showImage = Boolean(item.image_url) && !imgFailed;
+
+  function handleAddClick() {
+    if (!canOrder) return;
+    if (hasAddons) {
+      onOpenAddons(item, qty);
+      return;
+    }
+    onAddToCart(item, [], qty);
+    setQty(1);
+  }
+
+  function handleCardTap() {
+    if (!canOrder || !hasAddons) return;
+    onOpenAddons(item, qty);
+  }
 
   return (
     <li
-      className={`overflow-hidden rounded-2xl border border-[#2B140E]/10 bg-[#FAF7F2] transition-opacity ${
-        item.is_available ? "" : "opacity-65"
+      className={`group flex flex-col overflow-hidden rounded-2xl border border-[#2B140E]/12 bg-[#FFFFFF] shadow-xs transition hover:border-[#2B140E]/20 hover:shadow-md ${
+        item.is_available ? "" : "opacity-70"
       }`}
     >
-      {showImage && (
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#2B140E]/5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+      {/* Top Dish Image / Branded Plate Placeholder (1:1 Square) */}
+      <div
+        onClick={handleCardTap}
+        className={`relative aspect-square w-full overflow-hidden bg-[#FAF7F2] ${
+          canOrder && hasAddons ? "cursor-pointer" : ""
+        }`}
+      >
+        {showImage ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
           <img
+            ref={imgRef}
+            key={item.image_url}
             src={item.image_url!}
             alt={item.name}
             fetchPriority={isLcpCandidate ? "high" : undefined}
             loading={isLcpCandidate ? undefined : "lazy"}
             onError={() => setImgFailed(true)}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
-          {!item.is_available && (
-            <span className="absolute right-3 top-3 rounded-full bg-[#2B140E] px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#FFFFFF]">
-              Sold Out
+        ) : (
+          <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#FAF7F2] px-4 text-center">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#2B140E]/12 bg-[#FFFFFF] text-[#C85A17] shadow-2xs">
+              <UtensilsCrossed className="h-6 w-6" />
+            </div>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#2B140E]/45">
+              Favycook&apos;s
+            </span>
+          </div>
+        )}
+
+        {quantityInCart > 0 && (
+          <span className="absolute left-3 top-3 rounded-full bg-[#15803D] px-2.5 py-1 text-[11px] font-bold text-[#FFFFFF] shadow-sm">
+            {quantityInCart} in cart
+          </span>
+        )}
+
+        {!item.is_available && (
+          <span className="absolute right-3 top-3 rounded-full bg-[#2B140E] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#FFFFFF] shadow-sm">
+            Sold Out
+          </span>
+        )}
+      </div>
+
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col p-4">
+        <div
+          onClick={handleCardTap}
+          className={canOrder && hasAddons ? "cursor-pointer" : ""}
+        >
+          <h3 className="text-base font-bold leading-snug text-[#2B140E]">
+            {item.name}
+          </h3>
+
+          {item.description && (
+            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#2B140E]/70">
+              {item.description}
+            </p>
+          )}
+        </div>
+
+        <div className="mt-3 flex items-center justify-between gap-2">
+          <p className="text-base font-extrabold tabular-nums text-[#2B140E]">
+            {formatNairaFromKobo(item.price)}
+          </p>
+          {hasAddons && item.is_available && (
+            <span className="rounded-full border border-[#C85A17]/20 bg-[#FAF7F2] px-2 py-0.5 text-xs font-medium text-[#C85A17]">
+              +{addons.length} {addons.length === 1 ? "extra" : "extras"}
             </span>
           )}
         </div>
-      )}
 
-      <div className="p-4">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0 flex-1">
-            <h3 className="text-base font-bold leading-snug text-[#2B140E]">
-              {item.name}
-            </h3>
-            {item.description && (
-              <p className="mt-1 text-sm leading-relaxed text-[#2B140E]/75">
-                {item.description}
-              </p>
-            )}
-          </div>
-
-          <div className="shrink-0 text-right">
-            <p className="text-base font-extrabold tabular-nums text-[#2B140E]">
-              {formatNairaFromKobo(item.price)}
-            </p>
-            {!item.is_available && !showImage && (
-              <span className="mt-1 inline-block rounded-full bg-[#2B140E]/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#2B140E]">
-                Sold Out
-              </span>
-            )}
-            {quantityInCart > 0 && (
-              <span className="mt-1 inline-block rounded-full bg-[#15803D]/12 px-2 py-0.5 text-[11px] font-semibold text-[#15803D]">
-                {quantityInCart} in cart
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* Optional Add-ons */}
-        {hasAddons && (
-          <fieldset
-            disabled={!canOrder}
-            className="mt-3 border-t border-[#2B140E]/10 pt-3"
-          >
-            <legend className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#2B140E]/60">
-              Optional Extras
-            </legend>
-            <div className="space-y-1.5">
-              {addons.map((addon) => {
-                const checked = selectedIds.includes(addon.id);
-                return (
-                  <label
-                    key={addon.id}
-                    className={`flex items-center justify-between rounded-xl border px-3 py-2 text-sm transition-colors ${
-                      checked
-                        ? "border-[#C85A17] bg-[#FFFFFF]"
-                        : "border-[#2B140E]/10 bg-[#FFFFFF]/70"
-                    } ${canOrder ? "cursor-pointer" : "cursor-not-allowed"}`}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        disabled={!canOrder}
-                        onChange={() => toggleAddon(addon.id)}
-                        className="h-4 w-4 rounded accent-[#C85A17]"
-                      />
-                      <span className="font-medium text-[#2B140E]">
-                        {addon.name}
-                      </span>
-                    </span>
-                    <span className="font-bold tabular-nums text-[#C85A17]">
-                      +{formatNairaFromKobo(addon.price)}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-          </fieldset>
-        )}
-
-        {/* Action Row */}
-        <div className="mt-4 flex items-center justify-end gap-2">
+        {/* Bottom Action Row */}
+        <div className="mt-auto pt-3.5">
           {!item.is_available ? (
             <button
               type="button"
               disabled
-              className="w-full cursor-not-allowed rounded-xl bg-[#2B140E]/10 px-4 py-2.5 text-sm font-bold text-[#2B140E]/55"
+              className="w-full cursor-not-allowed rounded-full bg-[#2B140E]/10 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-[#2B140E]/50"
             >
               Sold Out
             </button>
@@ -164,44 +149,43 @@ export function DishCard({
             <button
               type="button"
               disabled
-              className="w-full cursor-not-allowed rounded-xl bg-[#2B140E]/10 px-4 py-2.5 text-sm font-bold text-[#2B140E]/55"
+              className="w-full cursor-not-allowed rounded-full bg-[#2B140E]/10 px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-[#2B140E]/50"
             >
               Store Closed
             </button>
-          ) : !hasAddons && quantityInCart > 0 && onDecrementSimple ? (
-            <div className="flex w-full items-center justify-between rounded-xl border border-[#C85A17]/30 bg-[#FFFFFF] px-2 py-1.5">
+          ) : (
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1 rounded-full border border-[#2B140E]/15 bg-[#FAF7F2] p-1">
+                <button
+                  type="button"
+                  onClick={() => setQty((q) => Math.max(1, q - 1))}
+                  disabled={qty <= 1}
+                  aria-label={`Decrease quantity for ${item.name}`}
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFFFF] text-[#2B140E] shadow-2xs transition active:scale-95 disabled:opacity-40"
+                >
+                  <Minus className="h-3.5 w-3.5" />
+                </button>
+                <span className="min-w-[1.5rem] text-center text-xs font-extrabold tabular-nums text-[#2B140E]">
+                  {qty}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setQty((q) => Math.min(99, q + 1))}
+                  aria-label={`Increase quantity for ${item.name}`}
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFFFFF] text-[#2B140E] shadow-2xs transition active:scale-95"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </button>
+              </div>
+
               <button
                 type="button"
-                onClick={() => onDecrementSimple(item.id)}
-                aria-label={`Remove one ${item.name}`}
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FAF7F2] text-[#2B140E] active:scale-95"
+                onClick={handleAddClick}
+                className="flex-1 rounded-full bg-[#C85A17] px-4 py-2 text-xs font-extrabold text-[#FFFFFF] shadow-xs transition hover:bg-[#b24e12] active:scale-[0.98]"
               >
-                <Minus className="h-4 w-4" />
-              </button>
-              <span className="text-sm font-bold tabular-nums text-[#2B140E]">
-                {quantityInCart} in cart
-              </span>
-              <button
-                type="button"
-                onClick={handleAdd}
-                aria-label={`Add one more ${item.name}`}
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#C85A17] text-[#FFFFFF] active:scale-95"
-              >
-                <Plus className="h-4 w-4" />
+                Add
               </button>
             </div>
-          ) : (
-            <button
-              type="button"
-              onClick={handleAdd}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#C85A17] px-4 py-3 text-sm font-bold text-[#FFFFFF] shadow-sm transition-transform active:scale-[0.99]"
-            >
-              <ShoppingBag className="h-4 w-4" />
-              <span>Add to Cart</span>
-              <span className="tabular-nums opacity-95">
-                • {formatNairaFromKobo(unitTotal)}
-              </span>
-            </button>
           )}
         </div>
       </div>
