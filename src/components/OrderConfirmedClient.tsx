@@ -154,7 +154,7 @@ export function OrderConfirmedClient({
           <Link href="/" className="flex items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="Favycook's"
               className="h-10 w-auto object-contain sm:h-11"
             />

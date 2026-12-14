@@ -22,7 +22,7 @@ values
     'Combo Deals',
     550000,
     '[{"id":"plantain","name":"Extra Fried Plantain","price":80000},{"id":"coleslaw","name":"Creamy Coleslaw","price":70000},{"id":"sauce","name":"Extra Pepper Sauce","price":40000}]'::jsonb,
-    '/images/01-fries-chicken.png',
+    '/images/01-fries-chicken.webp',
     true
   ),
   (
@@ -31,7 +31,7 @@ values
     'Combo Deals',
     600000,
     '[{"id":"plantain","name":"Extra Fried Plantain","price":80000},{"id":"coleslaw","name":"Creamy Coleslaw","price":70000},{"id":"chicken","name":"Extra Grilled Chicken","price":250000}]'::jsonb,
-    '/images/02-jollof-grilled-chicken.png',
+    '/images/02-jollof-grilled-chicken.webp',
     true
   ),
   (
@@ -40,7 +40,7 @@ values
     'Combo Deals',
     750000,
     '[{"id":"plantain","name":"Extra Fried Plantain","price":80000},{"id":"coleslaw","name":"Creamy Coleslaw","price":70000},{"id":"moimoi","name":"Moi-Moi","price":100000}]'::jsonb,
-    '/images/03-fried-rice-turkey.png',
+    '/images/03-fried-rice-turkey.webp',
     true
   ),
   (
@@ -49,7 +49,7 @@ values
     'Combo Deals',
     850000,
     '[{"id":"plantain","name":"Extra Fried Plantain","price":80000},{"id":"sauce","name":"Extra Pepper Sauce","price":40000}]'::jsonb,
-    '/images/04-spaghetti-bbq-fish.png',
+    '/images/04-spaghetti-bbq-fish.webp',
     true
   ),
 
@@ -60,7 +60,7 @@ values
     'Meals',
     350000,
     '[{"id":"plantain","name":"Fried Plantain (Dodo)","price":80000},{"id":"coleslaw","name":"Creamy Coleslaw","price":70000},{"id":"egg","name":"Boiled Egg","price":50000}]'::jsonb,
-    '/images/05-party-jollof.png',
+    '/images/05-party-jollof.webp',
     true
   ),
   (
@@ -69,7 +69,7 @@ values
     'Meals',
     400000,
     '[{"id":"plantain","name":"Fried Plantain (Dodo)","price":80000},{"id":"coleslaw","name":"Creamy Coleslaw","price":70000}]'::jsonb,
-    '/images/06-special-fried-rice.png',
+    '/images/06-special-fried-rice.webp',
     true
   ),
   (
@@ -78,7 +78,7 @@ values
     'Meals',
     380000,
     '[{"id":"egg","name":"Boiled Egg","price":50000},{"id":"sausage","name":"Extra Grilled Sausages","price":80000}]'::jsonb,
-    '/images/07-stir-fry-spaghetti.png',
+    '/images/07-stir-fry-spaghetti.webp',
     true
   ),
   (
@@ -87,7 +87,7 @@ values
     'Meals',
     300000,
     '[{"id":"egg","name":"Fried / Boiled Egg","price":50000},{"id":"sausage","name":"Extra Sausages","price":80000}]'::jsonb,
-    '/images/08-stir-fry-noodles.png',
+    '/images/08-stir-fry-noodles.webp',
     true
   ),
   (
@@ -96,7 +96,7 @@ values
     'Meals',
     350000,
     '[{"id":"egg","name":"Extra Egg in Sauce","price":60000},{"id":"plantain","name":"Side Fried Plantain","price":80000}]'::jsonb,
-    '/images/09-yam-and-egg-sauce.png',
+    '/images/09-yam-and-egg-sauce.webp',
     true
   ),
   (
@@ -105,7 +105,7 @@ values
     'Meals',
     550000,
     '[{"id":"asun","name":"Extra Asun Topping","price":200000},{"id":"plantain","name":"Fried Plantain (Dodo)","price":80000}]'::jsonb,
-    '/images/10-asun-jollof.png',
+    '/images/10-asun-jollof.webp',
     true
   ),
 
@@ -116,7 +116,7 @@ values
     'Grills & Proteins',
     350000,
     '[{"id":"sauce","name":"Extra Pepper Sauce","price":40000},{"id":"chips","name":"Side French Fries","price":150000}]'::jsonb,
-    '/images/11-grilled-chicken.png',
+    '/images/11-grilled-chicken.webp',
     true
   ),
   (
@@ -125,7 +125,7 @@ values
     'Grills & Proteins',
     450000,
     '[{"id":"sauce","name":"Extra Pepper Sauce","price":40000},{"id":"plantain","name":"Side Fried Plantain","price":80000}]'::jsonb,
-    '/images/12-grilled-turkey.png',
+    '/images/12-grilled-turkey.webp',
     true
   ),
   (
@@ -134,7 +134,7 @@ values
     'Grills & Proteins',
     700000,
     '[{"id":"chips","name":"Side French Fries","price":150000},{"id":"plantain","name":"Side Fried Plantain","price":80000},{"id":"sauce","name":"Extra Pepper Sauce","price":40000}]'::jsonb,
-    '/images/13-barbecue-fish.png',
+    '/images/13-barbecue-fish.webp',
     true
   ),
   (
@@ -143,7 +143,7 @@ values
     'Grills & Proteins',
     450000,
     '[{"id":"plantain","name":"Extra Dodo","price":80000}]'::jsonb,
-    '/images/14-gizdodo.png',
+    '/images/14-gizdodo.webp',
     true
   ),
   (
@@ -152,7 +152,7 @@ values
     'Grills & Proteins',
     650000,
     '[{"id":"sauce","name":"Extra Pepper Sauce","price":40000}]'::jsonb,
-    '/images/15-peppered-snail.png',
+    '/images/15-peppered-snail.webp',
     false
   ),
 
@@ -163,7 +163,7 @@ values
     'Soups & Sides',
     400000,
     '[{"id":"yam","name":"Boiled Yam Cubes","price":100000},{"id":"agidi","name":"Agidi / Eko","price":50000}]'::jsonb,
-    '/images/16-assorted-pepper-soup.png',
+    '/images/16-assorted-pepper-soup.webp',
     true
   ),
   (
@@ -172,7 +172,7 @@ values
     'Soups & Sides',
     550000,
     '[{"id":"yam","name":"Boiled Yam Cubes","price":100000},{"id":"plantain","name":"Boiled Unripe Plantain","price":90000}]'::jsonb,
-    '/images/17-catfish-pepper-soup.png',
+    '/images/17-catfish-pepper-soup.webp',
     true
   ),
   (
@@ -181,7 +181,7 @@ values
     'Soups & Sides',
     220000,
     '[{"id":"ketchup","name":"Extra Ketchup & Chili Dip","price":30000}]'::jsonb,
-    '/images/18-chips-and-plantain.png',
+    '/images/18-chips-and-plantain.webp',
     true
   ),
 
@@ -192,7 +192,7 @@ values
     'Drinks',
     100000,
     '[]'::jsonb,
-    '/images/19-zobo-drink.png',
+    '/images/19-zobo-drink.webp',
     true
   ),
   (
@@ -201,6 +201,6 @@ values
     'Drinks',
     150000,
     '[]'::jsonb,
-    '/images/20-tigernut-chapman.png',
+    '/images/20-tigernut-chapman.webp',
     true
   );

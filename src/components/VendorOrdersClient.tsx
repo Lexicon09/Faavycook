@@ -439,7 +439,7 @@ export function VendorOrdersClient({
           <div className="flex justify-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="Favycook's"
               className="h-12 w-auto object-contain"
             />
@@ -522,7 +522,7 @@ export function VendorOrdersClient({
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="Favycook's"
               className="h-9 w-auto object-contain sm:h-10"
             />

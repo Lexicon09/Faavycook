@@ -205,7 +205,7 @@ export function StorefrontClient({
           <div className="flex items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt="Favycook's"
               className="h-10 w-auto object-contain sm:h-11"
             />
@@ -440,7 +440,7 @@ export function StorefrontClient({
             <div className="rounded-xl bg-[#FAF7F2] px-3 py-1.5 shadow-xs">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/logo.png"
+                src="/images/logo.webp"
                 alt="Favycook's"
                 loading="lazy"
                 className="h-9 w-auto object-contain"
